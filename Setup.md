@@ -2,15 +2,13 @@
 
 This is a quick "how-to" get Mautic up and running for development purposes.
 
-###Setup SSH Keys
-Follow https://confluence.atlassian.com/display/BITBUCKET/Set+up+SSH+for+Git
 
 ###Checkout Mautic
 
 ```
 #!bash
 
-git clone https://YOURUSERNAME@bitbucket.org:allyde/mautic.git
+
 ```
 
 ###CD into the root folder
