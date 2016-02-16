@@ -38,6 +38,24 @@ When writing a Twig template, you would simply change the way you access the `Sl
 ```
 Pretty easy, right? So any place where you want to render a slot, you just use that syntax instead.
 
+**Checking for Slot Content**
+Before outputing a slot, you will usually check to ensure that a slot has content to render. In PHP, you would do it like this:
+```php
+if ($view['slots']->hasContent(['page_title', 'top1_title`, 'top1']) : ?>
+<div class="row">
+<?php echo $view['slots']->output('top1'); ?>
+</div>
+<?php endif ?>
+```
+As expected, the syntax for accomplishing this in Twig is very similar:
+```twig
+{% if slotHasContent(['page_title', 'top1_title', 'top1']) %}
+<div class="row">
+{{ slot('top1') }}
+</div>
+{% endif %}
+```
+
 **Assets**
 
 We've also updated how you work with assets in your Twig layouts. In PHP, you would again use the `AssetsHelper`, like so:
