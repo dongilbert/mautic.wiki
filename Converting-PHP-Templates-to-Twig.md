@@ -1,0 +1,50 @@
+# Overview #
+We've now added the ability for our developers and users to create their templates in the popular [Twig](http://twig.sensiolabs.org) templating language. The main benefit for this is that it allows us to more easily push towards a template marketplace where users and developers can share templates and layouts amongst the community. 
+
+Once you're ready, go ahead and check out the [Mauve](https://github.com/dongilbert/mautic/tree/feature-templates/themes/Mauve) template provided in the core. This is a former PHP template that has been converted to Twig and supports all of Mautic's features.
+
+## Required Changes ##
+The first thing you'll notice about the template changes is that you are now required to have your configuration file in the JSON format, rather than in PHP. You can easily convert this file using the command `php app/console mautic:theme:json-config --theme=<theme name>` from your console.
+
+When updating your theme to Twig, you'll see that overall there are very minor syntax changes, but one "feature" has been removed.
+
+**You are no longer able to set slot contents from within your theme layouts.**
+
+Because Twig layouts that extend other layouts are not allowed to have their own content, we are no longer able to support setting the contents of a slot from within a layout. Previously, you may have been setting the contents of some slots within your layout, like so:
+```php
+<?php
+$view['slots']->set('name', $someValue);
+```
+This is not supported when using Twig templates. The content of slots should always be set in the controller that is rendering the view, not in the layout itself.
+
+## Syntax Changes ##
+
+**Extending a layout**
+
+In PHP, you could write `$view->extend('name.of.layout.to.extend.php')` anywhere in your view layout and the system would recognize that you are extending another layout, and render appropriately. In a Twig template, you _must_ declare that you are extending another layout on the very first line of your layout file.
+```twig
+{% extends ":Mauve:base.html.php" %}
+```
+
+**Rendering a Slot**
+
+To render a slot in PHP, you would access the `SlotsHelper` class via the view object, like so. 
+```php
+$view['slots']->output('pageTitle', 'default content');
+```
+When writing a Twig template, you would simply change the way you access the `SlotsHelper`.
+```twig
+{{ slot('pageTitle', 'default content') }}
+```
+Pretty easy, right? So any place where you want to render a slot, you just use that syntax instead.
+
+**Assets**
+
+We've also updated how you work with assets in your Twig layouts. In PHP, you would again use the `AssetsHelper`, like so:
+```php
+$view['assets']->outputScripts('bodyOpen');
+```
+When writing a Twig template, you would change that to:
+```twig
+{{ outputScripts('bodyOpen') }}
+```
