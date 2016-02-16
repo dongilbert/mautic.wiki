@@ -66,3 +66,5 @@ When writing a Twig template, you would change that to:
 ```twig
 {{ outputScripts('bodyOpen') }}
 ```
+
+# Comparison Table #
