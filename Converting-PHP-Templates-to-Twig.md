@@ -6,24 +6,14 @@ Once you're ready, go ahead and check out the [Mauve](https://github.com/dongilb
 ## Required Changes ##
 The first thing you'll notice about the template changes is that you are now required to have your configuration file in the JSON format, rather than in PHP. You can easily convert this file using the command `php app/console mautic:theme:json-config --theme=<theme name>` from your console.
 
-When updating your theme to Twig, you'll see that overall there are very minor syntax changes, but one "feature" has been removed.
-
-**You are no longer able to set slot contents from within your theme layouts.**
-
-Because Twig layouts that extend other layouts are not allowed to have their own content, we are no longer able to support setting the contents of a slot from within a layout. Previously, you may have been setting the contents of some slots within your layout, like so:
-```php
-<?php
-$view['slots']->set('name', $someValue);
-```
-This is not supported when using Twig templates. The content of slots should always be set in the controller that is rendering the view, not in the layout itself.
-
+When updating your theme to Twig, you'll see that overall there are very minor syntax changes.
 ## Syntax Changes ##
 
 **Extending a layout**
 
 In PHP, you could write `$view->extend('name.of.layout.to.extend.php')` anywhere in your view layout and the system would recognize that you are extending another layout, and render appropriately. In a Twig template, you _must_ declare that you are extending another layout on the very first line of your layout file.
 ```twig
-{% extends ":Mauve:base.html.php" %}
+{% extends ":Mauve:base.html.twig" %}
 ```
 
 **Rendering a Slot**
@@ -58,13 +48,18 @@ As expected, the syntax for accomplishing this in Twig is very similar:
 
 **Assets**
 
-We've also updated how you work with assets in your Twig layouts. In PHP, you would again use the `AssetsHelper`, like so:
-```php
-$view['assets']->outputScripts('bodyOpen');
-```
-When writing a Twig template, you would change that to:
-```twig
-{{ outputScripts('bodyOpen') }}
-```
+We've also updated how you work with assets in your Twig layouts. Please see the reference table below for a clear understanding of how things will look.
 
 # Comparison Table #
+
+| Description                 | PHP                                                                | Twig                                                           |
+|-----------------------------|--------------------------------------------------------------------|----------------------------------------------------------------|
+| Extending a Layout          | `$view->extend(':Mauve:base.html.php')`                            | `{% extends ":Mauve:base.html.twig" %}`                        |
+| Rendering a slot            | `$view['slots']->output('pageTitle', 'default content');`          | `{{ slot('pageTitle', 'default content') }}`                   |
+| Checking a slot for content | `$view['slots']->hasContent(['page_title', 'top1_title', 'top1'])` | `{% if slotHasContent(['page_title', 'top1_title', 'top1']) %} |
+| Output Scripts              | `$view['assets']->outputScripts('bodyOpen');`                      | `{{ outputScripts('bodyOpen') }}`                              |
+| Output Head Declaration     | `$view['assets']->outputHeadDeclarations()`                        | `{{ outputHeadDeclarations() }}`                               |
+| Output Styles               | `$view['assets']->outputStyles()`                                  | `{{ outputStyles() }}`                                         |
+| Output System Scripts       | `$view['assets']->outputSystemScripts()`                           | `{{ outputSystemScripts() }}`                                  |
+| Output System Styles        | `$view['assets']->outputSystemStylesheets()`                       | `{{ outputSystemStylesheets() }}`                              |
+| Get Asset URL               | `$view['assets']->getUrl('themes/Mauve/css/mauve.css')`            | `{{ getAssetUrl('themes/Mauve/css/mauve.css') }}`              |
